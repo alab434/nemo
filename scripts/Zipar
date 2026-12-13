@@ -1,0 +1,32 @@
+#!/bin/bash
+
+## Obtém o primeiro argumento — se não for fornecido, usa o diretório atual como padrão
+primeiro_item="${1:-./}"
+
+## Extrai apenas o nome base do caminho (por exemplo: "/home/usuario/projeto" → "projeto")
+nome_base=$(basename -- "$primeiro_item")
+
+## Verifica se o nome é apenas um ponto (indicando diretório atual)
+if [[ $nome_base == "." ]]; then
+    ## Se for só ".", usa o diretório atual como item e muda o nome para "atual"
+    primeiro_item="./"
+    nome_base="atual"
+fi
+
+## Constrói o nome do arquivo .zip com base no nome original, evitando nomes inválidos (começam por ponto)
+arquivo_zip="${nome_base}.zip"
+
+## Garante que o nome do arquivo não comece com um ponto (ex: ".zip" é inválido)
+if [[ $arquivo_zip == .* ]]; then
+    echo "❌ Nome de arquivo inválido gerado: '$arquivo_zip' — não pode começar com '.'." >&2
+    exit 1
+fi
+
+echo "📦 Compactando '$primeiro_item' em '$arquivo_zip'"
+zip -r "$arquivo_zip" "$primeiro_item"
+
+if [ $? -eq 0 ]; then
+    echo "✅ Compacação concluída: $arquivo_zip"
+else
+    echo "❌ Falha ao compactar. Verifique se o caminho existe ou tem permissão de escrita." >&2
+fi
