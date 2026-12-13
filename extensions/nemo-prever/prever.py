@@ -29,8 +29,8 @@ class PluginPreverNemo(GObject.GObject, Nemo.MenuProvider):
         self.extensoes_texto = {
             '.sh', '.desktop', '.lsp', '.dcl', '.mnu',
             '.obj', '.mtl', 
-            '.toml', '.conf', '.cfg', '.ini',
-            '.srt', 
+            '.toml', '.conf', '.cfg', '.ini', '.yml',
+            '.srt', '.md',
             '.log'
         }
         self.tipos_compactados = [
